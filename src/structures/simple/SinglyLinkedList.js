@@ -54,26 +54,84 @@ class SinglyLinkedList {
   }
 
   countOccurrences(value) {
-    throw new Error(
-      "TODO RETO: Implementar countOccurrences(value) en SinglyLinkedList."
-    );
-  }
+    let count = 0;
+    let current = this.head;
+    while (current !== null) {
+        if (current.value === value) {
+            count++;
+        }
+        current = current.next;
+    }
+    return count;
+}
 
   clean() {
-    throw new Error("TODO RETO: Implementar clean() en SinglyLinkedList.");
-  }
+    if (this.head === null) {
+        return 0;
+    }
+    let count = this.size();  
+    let current = this.head;
+    while (current !== null) {
+        let nextNode = current.next;
+        current.next = null;
+        current = nextNode;
+    }
+    this.head = null;
+    this.tail = null;
+    this._size = 0;  
+    return count;
+}
 
   reverseInPlace() {
-    throw new Error(
-      "TODO RETO: Implementar reverseInPlace() en SinglyLinkedList."
-    );
-  }
+    if (this.head === null || this.head.next === null) {
+        return;
+    }
+    let previous = null;
+    let current = this.head;
+    let nextNode = null;
+    
+    let oldHead = this.head;
+    
+    while (current !== null) {
+        nextNode = current.next;
+        current.next = previous;
+        previous = current;
+        current = nextNode;
+    }
+    
+    this.head = previous;
+    this.tail = oldHead;  
+}
 
   removeDuplicates() {
-    throw new Error(
-      "TODO RETO: Implementar removeDuplicates() en SinglyLinkedList."
-    );
-  }
+    if (this.head === null || this.head.next === null) {
+        return 0;
+    }
+    
+    let removedCount = 0;
+    let current = this.head;
+    
+    while (current !== null && current.next !== null) {
+        let runner = current;
+        
+        while (runner.next !== null) {
+            if (current.value === runner.next.value) {
+                runner.next = runner.next.next;
+                removedCount++;
+                this._size--;  
+                
+                if (runner.next === null) {
+                    this.tail = runner;
+                }
+            } else {
+                runner = runner.next;
+            }
+        }
+        current = current.next;
+    }
+    
+    return removedCount;
+}
 
   size() {
     return this._size;
