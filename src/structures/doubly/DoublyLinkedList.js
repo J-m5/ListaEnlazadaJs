@@ -75,26 +75,96 @@ class DoublyLinkedList {
   }
 
   countOccurrences(value) {
-    throw new Error(
-      "TODO RETO: Implementar countOccurrences(value) en DoublyLinkedList."
-    );
-  }
+    let count = 0;
+    let current = this.head;
+    while (current !== null) {
+        if (current.value === value) {
+            count++;
+        }
+        current = current.next;
+    }
+    return count;
+}
 
   clean() {
-    throw new Error("TODO RETO: Implementar clean() en DoublyLinkedList.");
-  }
+    if (this.head === null) {
+        return 0;
+    }
+    
+    let count = this.size();
+    let current = this.head;
+    
+    while (current !== null) {
+        let nextNode = current.next;
+        current.next = null;
+        current.prev = null;
+        current = nextNode;
+    }
+    
+    this.head = null;
+    this.tail = null;
+    this._size = 0;
+    
+    return count;
+}
 
   reverseInPlace() {
-    throw new Error(
-      "TODO RETO: Implementar reverseInPlace() en DoublyLinkedList."
-    );
-  }
+    if (this.head === null || this.head.next === null) {
+        return;
+    }
+    
+    let current = this.head;
+    let temp = null;
+    
+    while (current !== null) {
+        temp = current.previous;     
+        current.previous = current.next;  
+        current.next = temp;
+        current = current.previous;   
+    }
+    
+    temp = this.head;
+    this.head = this.tail;
+    this.tail = temp;
+}
 
   removeDuplicates() {
-    throw new Error(
-      "TODO RETO: Implementar removeDuplicates() en DoublyLinkedList."
-    );
-  }
+    if (this.head === null || this.head.next === null) {
+        return 0;
+    }
+    
+    let removedCount = 0;
+    let current = this.head;
+    
+    while (current !== null && current.next !== null) {
+        let runner = current.next;
+        
+        while (runner !== null) {
+            if (current.value === runner.value) {
+                let nextNode = runner.next;
+                let prevNode = runner.previous;
+                
+                if (prevNode !== null) {
+                    prevNode.next = nextNode;
+                }
+                if (nextNode !== null) {
+                    nextNode.previous = prevNode;
+                }
+                if (runner === this.tail) {
+                    this.tail = prevNode;
+                }
+                removedCount++;
+                this._size--;
+                runner = nextNode;
+            } else {
+                runner = runner.next;
+            }
+        }
+        current = current.next;
+    }
+    
+    return removedCount;
+}
 
   size() {
     return this._size;
